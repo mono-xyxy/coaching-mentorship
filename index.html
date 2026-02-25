@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevate Mentorship — Mastering Life & Career</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;800&family=Quicksand:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --citrus-pink: #D96C80;
+            --citrus-magenta: #BF2A52;
+            --citrus-olive: #BFB74B;
+            --citrus-cream: #F2E9CE;
+            --citrus-orange: #F2AE2E;
+            --dark: #1E1E1E;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--citrus-cream);
+            color: var(--dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            font-weight: 400;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Lexend', sans-serif;
+            font-weight: 400;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        /* ======================
+           NAVBAR
+        ====================== */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 15px 40px;
+            border-radius: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(191, 183, 75, 0.3);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Lexend', sans-serif;
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--citrus-magenta);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 400;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--citrus-magenta);
+        }
+
+        .btn-nav {
+            background: var(--citrus-magenta);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 14px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(191, 42, 82, 0.2);
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(191, 42, 82, 0.4);
+        }
+
+        /* ======================
+           HERO SECTION
+        ====================== */
+        .hero {
+            padding: 180px 0 100px;
+            position: relative;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 80px;
+            line-height: 1;
+            margin-bottom: 30px;
+            color: var(--dark);
+        }
+
+        .hero-text h1 span {
+            color: var(--citrus-magenta);
+            font-style: italic;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 550px;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+        }
+
+        .primary-btn {
+            background: var(--citrus-magenta);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            background: var(--citrus-pink);
+            transform: scale(1.05);
+        }
+
+        .secondary-btn {
+            background: var(--citrus-orange);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .hero-img-box {
+            position: relative;
+            background: var(--citrus-olive);
+            height: 550px;
+            border-radius: 40px;
+            overflow: hidden;
+            border: 8px solid var(--white);
+            box-shadow: 20px 20px 0 var(--citrus-magenta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .citrus-float {
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.2;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        /* ======================
+           FEATURES
+        ====================== */
+        .features {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header h2 {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            padding: 50px;
+            border-radius: 30px;
+            background: var(--citrus-cream);
+            border: 1px solid var(--border);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:nth-child(2) {
+            background: var(--citrus-pink);
+            color: white;
+        }
+
+        .feature-card:nth-child(2) h3 {
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: var(--citrus-magenta);
+        }
+
+        .feature-card p {
+            font-size: 18px;
+            color: inherit;
+            opacity: 0.9;
+        }
+
+        /* ======================
+           HOW IT WORKS (BluePrint-ish but Citrus)
+        ====================== */
+        .steps-section {
+            padding: 100px 0;
+        }
+
+        .step-container {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .step-card {
+            flex: 1;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 20px;
+            border-bottom: 8px solid var(--citrus-orange);
+            transition: 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .step-card .number {
+            font-size: 60px;
+            font-family: 'Lexend', sans-serif;
+            color: var(--citrus-olive);
+            opacity: 0.4;
+            margin-bottom: 10px;
+        }
+
+        /* ======================
+           CTA
+        ====================== */
+        .cta-box {
+            background: linear-gradient(45deg, var(--citrus-magenta), var(--citrus-orange));
+            border-radius: 60px;
+            padding: 80px;
+            text-align: center;
+            color: white;
+            margin: 100px auto;
+        }
+
+        .cta-box h2 {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .cta-form {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .cta-form input {
+            padding: 20px 30px;
+            border-radius: 50px;
+            border: none;
+            width: 300px;
+            font-size: 16px;
+        }
+
+        .cta-form button {
+            background: var(--dark);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 400;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cta-form button:hover {
+            transform: scale(1.05);
+            background: black;
+        }
+
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            background: var(--dark);
+            color: var(--citrus-cream);
+        }
+
+        @media (max-width: 1024px) {
+            .hero-layout {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 60px;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero-img-box {
+                height: 400px;
+                margin-top: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 45px;
+            }
+
+            .step-container {
+                flex-direction: column;
+            }
+
+            .cta-box {
+                padding: 40px 20px;
+                border-radius: 30px;
+            }
+
+            .cta-box h2 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="#" class="logo">ELEVATE.</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Program</a></li>
+            <li><a href="#steps">Workflow</a></li>
+            <li><a href="#cta">Apply</a></li>
+        </ul>
+        <a href="#cta" class="btn-nav">JOIN THE ELITE</a>
+    </nav>
+
+    <section class="hero container">
+        <div class="hero-layout">
+            <div class="hero-text">
+                <h1>Unlock Your <span>True Potential</span> Through Mentorship</h1>
+                <p>A high-performance coaching ecosystem designed for leaders, creators, and visionaries who demand more
+                    from life.</p>
+                <div class="hero-cta">
+                    <a href="#cta" class="primary-btn">Start Today</a>
+                    <a href="#features" class="secondary-btn">The Program</a>
+                </div>
+            </div>
+            <div class="hero-img-box">
+                <span class="citrus-float" style="top: 20%; left: 10%;">🍋</span>
+                <span class="citrus-float" style="bottom: 20%; right: 10%; animation-delay: 2s;">🍊</span>
+                <div
+                    style="font-family: 'Lexend', sans-serif; font-size: 40px; color: white; border: 2px solid white; padding: 20px;">
+                    MASTER THE SELF</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Elevate Core</h2>
+                <p>Not a course. A paradigm shift in how you work and live.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>1:1 Precision</h3>
+                    <p>Tailored mental models and career blueprints constructed specifically for your trajectory.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>The Bio-Hack</h3>
+                    <p>Optimizing your daily rhythms, focus periods, and baseline energy for peak performance.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>High-Net Network</h3>
+                    <p>Immediate entry into a closed-circle community of world-class mentors and peers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="steps" class="steps-section container">
+        <div class="section-header">
+            <h2>The Ascension Path</h2>
+        </div>
+        <div class="step-container">
+            <div class="step-card">
+                <div class="number">01</div>
+                <h3>Diagnostic</h3>
+                <p>We perform as surgical audit of your current status, bottlenecks, and hidden levers.</p>
+            </div>
+            <div class="step-card">
+                <div class="number">02</div>
+                <h3>Calibration</h3>
+                <p>Deployment of your custom 90-day trajectory roadmap and deep-work schedule.</p>
+            </div>
+            <div class="step-card">
+                <div class="number">03</div>
+                <h3>Execution</h3>
+                <p>Real-time feedback loops and weekly high-stakes accountability sessions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta" class="container">
+        <div class="cta-box">
+            <h2>Ready to Begin?</h2>
+            <p>Limited slots available for the Q2 Cohort. Reserve your diagnostic call today.</p>
+            <form class="cta-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <button type="submit">Unlock Access</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 ELEVATE COACHING SYSTEM. ALL RIGHTS RESERVED.</p>
+            <div style="margin-top: 20px; font-size: 14px; opacity: 0.6;">
+                Symmetry • Performance • Legacy
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
